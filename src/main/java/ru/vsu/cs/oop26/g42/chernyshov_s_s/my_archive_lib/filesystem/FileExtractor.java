@@ -5,7 +5,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class FileExtractor {
-    public static void extractFile(Path outputDir, String relativePath, byte[] data) throws IOException {
+    private final Path outputDir;
+
+    public FileExtractor(Path outputDir) {
+        this.outputDir = outputDir;
+    }
+
+    public void extractFile(String relativePath, byte[] data) throws IOException {
         Path target = outputDir.resolve(relativePath);
         Files.createDirectories(target.getParent());
         Files.write(target, data);

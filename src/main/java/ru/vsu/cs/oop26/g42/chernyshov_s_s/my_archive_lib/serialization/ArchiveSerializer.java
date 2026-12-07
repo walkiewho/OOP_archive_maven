@@ -20,7 +20,7 @@ public abstract class ArchiveSerializer {
             dos.writeInt(archive.getEntries().size());
 
             for (ArchiveEntry entry : archive.getEntries()) {
-                String relativePath = entry.getFilePath().getFileName().toString();
+                String relativePath = entry.getFilePath().toString();
                 byte[] pathBytes = relativePath.getBytes(StandardCharsets.UTF_8);
                 byte[] rawData = Files.readAllBytes(entry.getFilePath());
                 byte[] compressedData = compression.compress(rawData);

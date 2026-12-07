@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.stream.Stream;
 
 public class FileCollector {
     public static Archive collect(List<String> paths) throws IOException {
@@ -14,13 +15,15 @@ public class FileCollector {
         for (String pathStr : paths) {
             Path path = Paths.get(pathStr).toAbsolutePath();
             if (Files.isDirectory(path)) {
-                Files.walk(path).filter(Files::isRegularFile).forEach(p -> {
-                    try {
-                        archive.addEntry(p);
-                    } catch (IOException e) {
-                        throw new UncheckedIOException(e);
-                    }
-                });
+                try (Stream<Path> stream = Files.walk(path)) {
+                    stream.filter(Files::isRegularFile).forEach(p -> {
+                        try {
+                            archive.addEntry(p);
+                        } catch (IOException e) {
+                            throw new UncheckedIOException(e);
+                        }
+                    });
+                }
             } else {
                 archive.addEntry(path);
             }
