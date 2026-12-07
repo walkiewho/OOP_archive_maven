@@ -16,14 +16,14 @@ public class LzwCompression implements Compression {
 
         Map<String, Integer> dictionary = new HashMap<>();
         for (int i = 0; i < 256; i++) {
-            dictionary.put(new String(new byte[]{(byte) i}, StandardCharsets.UTF_8), i);
+            dictionary.put(new String(new byte[]{(byte) i}, StandardCharsets.ISO_8859_1), i);
         }
 
         String w = "";
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         for (byte b : data) {
-            String k = w + new String(new byte[]{b}, StandardCharsets.UTF_8);
+            String k = w + new String(new byte[]{b}, StandardCharsets.ISO_8859_1);
             if (dictionary.containsKey(k)) {
                 w = k;
             } else {
@@ -36,10 +36,10 @@ public class LzwCompression implements Compression {
                 if (dictionary.size() == 65535) {
                     dictionary.clear();
                     for (int i = 0; i < 256; i++) {
-                        dictionary.put(new String(new byte[]{(byte) i}, StandardCharsets.UTF_8), i);
+                        dictionary.put(new String(new byte[]{(byte) i}, StandardCharsets.ISO_8859_1), i);
                     }
                 }
-                w = new String(new byte[]{b}, StandardCharsets.UTF_8);
+                w = new String(new byte[]{b}, StandardCharsets.ISO_8859_1);
             }
         }
 
@@ -63,7 +63,7 @@ public class LzwCompression implements Compression {
 
         Map<Integer, String> dictionary = new HashMap<>();
         for (int i = 0; i < 256; i++) {
-            dictionary.put(i, new String(new byte[]{(byte) i}, StandardCharsets.UTF_8));
+            dictionary.put(i, new String(new byte[]{(byte) i}, StandardCharsets.ISO_8859_1));
         }
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -76,7 +76,7 @@ public class LzwCompression implements Compression {
 
         String w = dictionary.get(firstCode);
         try {
-            out.write(w.getBytes(StandardCharsets.UTF_8));
+            out.write(w.getBytes(StandardCharsets.ISO_8859_1));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -94,7 +94,7 @@ public class LzwCompression implements Compression {
             }
 
             try {
-                out.write(entry.getBytes(StandardCharsets.UTF_8));
+                out.write(entry.getBytes(StandardCharsets.ISO_8859_1));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -104,7 +104,7 @@ public class LzwCompression implements Compression {
             if (dictionary.size() == 65535) {
                 dictionary.clear();
                 for (int j = 0; j < 256; j++) {
-                    dictionary.put(j, new String(new byte[]{(byte) j}, StandardCharsets.UTF_8));
+                    dictionary.put(j, new String(new byte[]{(byte) j}, StandardCharsets.ISO_8859_1));
                 }
             }
 
