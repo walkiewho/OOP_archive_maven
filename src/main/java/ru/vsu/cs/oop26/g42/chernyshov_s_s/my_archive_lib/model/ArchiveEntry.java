@@ -17,6 +17,11 @@ public class ArchiveEntry {
         this.checksum = Checksum.calcChecksum(this.filePath);
     }
 
-    public Path getFilePath() { return filePath; }
-    public long getChecksum() { return checksum; }
+    public Path getFilePath() {
+        return filePath;
+    }
+
+    public long getChecksum() {
+        return checksum;
+    }
 }

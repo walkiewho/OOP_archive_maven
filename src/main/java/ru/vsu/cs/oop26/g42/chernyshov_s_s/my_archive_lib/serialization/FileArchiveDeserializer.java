@@ -1,6 +1,5 @@
 package ru.vsu.cs.oop26.g42.chernyshov_s_s.my_archive_lib.serialization;
 
-import ru.vsu.cs.oop26.g42.chernyshov_s_s.my_archive_lib.compression.Compression;
 import ru.vsu.cs.oop26.g42.chernyshov_s_s.my_archive_lib.filesystem.FileExtractor;
 
 import java.io.FileInputStream;
@@ -14,9 +13,9 @@ public class FileArchiveDeserializer extends ArchiveDeserializer {
         this.archivePath = archivePath;
     }
 
-    public void deserialize(Compression compression, FileExtractor extractor) throws IOException {
+    public void deserialize(FileExtractor extractor) throws IOException {
         try (InputStream in = new FileInputStream(archivePath)) {
-            super.deserialize(in, compression, extractor);
+            super.deserialize(in, extractor);
         }
     }
 }

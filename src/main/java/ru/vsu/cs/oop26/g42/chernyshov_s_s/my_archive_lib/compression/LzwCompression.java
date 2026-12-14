@@ -2,9 +2,9 @@ package ru.vsu.cs.oop26.g42.chernyshov_s_s.my_archive_lib.compression;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
-import java.nio.charset.StandardCharsets;
 
 public class LzwCompression implements Compression {
 
@@ -68,7 +68,7 @@ public class LzwCompression implements Compression {
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         int i = 0;
-        
+
         int firstCode = (data[i++] & 0xFF) << 8 | (data[i++] & 0xFF);
         if (!dictionary.containsKey(firstCode)) {
             throw new IllegalArgumentException("Некорректный первый код сжатия: " + firstCode);
@@ -100,7 +100,7 @@ public class LzwCompression implements Compression {
             }
 
             dictionary.put(dictionary.size(), w + entry.charAt(0));
-            
+
             if (dictionary.size() == 65535) {
                 dictionary.clear();
                 for (int j = 0; j < 256; j++) {
