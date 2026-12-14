@@ -25,6 +25,10 @@ public enum CompressionType {
         );
     }
 
+    public static CompressionType fromId(int id) {
+        return fromId((byte) id);
+    }
+
     public static CompressionType fromCompression(Compression compression) {
         for (CompressionType type : values()) {
             if (type.compression.getClass().equals(compression.getClass())) {

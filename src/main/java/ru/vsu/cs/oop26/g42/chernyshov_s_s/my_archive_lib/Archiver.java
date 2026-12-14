@@ -27,18 +27,17 @@ public class Archiver {
     }
 
     private Archive buildArchive(List<String> inputPaths) throws IOException {
-        FileCollector collector = new FileCollector();
         return FileCollector.collect(inputPaths);
     }
 
-    public void extractArchiveFromFile(String archivePath, String outputDir, Compression compression) throws IOException {
+    public void extractArchiveFromFile(String archivePath, String outputDir) throws IOException {
         FileArchiveDeserializer deserializer = new FileArchiveDeserializer(archivePath);
         FileExtractor extractor = new FileExtractor(Paths.get(outputDir));
 
         deserializer.deserialize(extractor);
     }
 
-    public void extractArchiveFromBytes(byte[] archiveData, String outputDir, Compression compression) throws IOException {
+    public void extractArchiveFromBytes(byte[] archiveData, String outputDir) throws IOException {
         ByteArchiveDeserializer deserializer = new ByteArchiveDeserializer(archiveData);
         FileExtractor extractor = new FileExtractor(Paths.get(outputDir));
 

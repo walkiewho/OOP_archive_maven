@@ -14,7 +14,7 @@ public class FileCollector {
     public static Archive collect(List<String> paths) throws IOException {
         Archive archive = new Archive();
         for (String pathStr : paths) {
-            Path path = Paths.get(pathStr).toAbsolutePath();
+            Path path = Paths.get(pathStr);
             if (Files.isDirectory(path)) {
                 try (Stream<Path> stream = Files.walk(path)) {
                     stream.filter(Files::isRegularFile).forEach(p -> {

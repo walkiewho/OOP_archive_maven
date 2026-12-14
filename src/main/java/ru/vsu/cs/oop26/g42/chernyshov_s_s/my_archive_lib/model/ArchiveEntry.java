@@ -13,7 +13,7 @@ public class ArchiveEntry {
         if (!Files.exists(filePath) || !Files.isRegularFile(filePath)) {
             throw new FileNotFoundException("FileNotFound: " + filePath);
         }
-        this.filePath = filePath.toAbsolutePath();
+        this.filePath = filePath;
         this.checksum = Checksum.calcChecksum(this.filePath);
     }
 
