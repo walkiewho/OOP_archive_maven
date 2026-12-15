@@ -14,7 +14,7 @@ public class Archive {
     }
 
     public void removeEntry(Path filePath) {
-        Path abs = filePath.toAbsolutePath().normalize();
+        Path abs = filePath.normalize();
         entries.removeIf(e -> e.getFilePath().equals(abs));
     }
 
